@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لست وحدك 🤍 — دعم نفسي لطلاب الجامعات</title>
+
+  <style>
+    /* ── متغيرات الألوان ── */
+    :root {
+      --bg:        #c8daea;
+      --surface:   #ffffff;
+      --primary:   #1a3270;
+      --primary-h: #0f2255;
+      --accent:    #3a8bbf;
+      --soft:      #a8c8e0;
+      --text:      #0d1f45;
+      --muted:     #2a4a6a;
+      --green:     #5a9e6a;
+      --white:     #ffffff;
+      --radius:    18px;
+      --shadow:    0 10px 50px rgba(15,34,85,0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.80;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, #3a8bbf, #1a3270);
+      top: -120px; right: -80px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, #5a9e6a, #2d6e40);
+      bottom: 80px; left: -60px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, #2a7ab0, #1a3270);
+      top: 40%; right: 10%;
+      animation-delay: -9s;
+    }
+
+    @keyframes drift {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 40px) scale(1.08); }
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+      opacity: 0;
+      animation: fadeDown 0.7s ease forwards 0.2s;
+    }
+
+    .logo span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ── شارة مجاني ── */
+    .free-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #5a9e6a, #2d6e40);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 50px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeDown 0.7s ease forwards 0.4s;
+      box-shadow: 0 4px 14px rgba(45,110,64,0.35);
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 64px 56px;
+      max-width: 620px;
+      width: 100%;
+      text-align: center;
+
+      opacity: 0;
+      transform: translateY(32px);
+      animation: riseUp 0.9s cubic-bezier(.22,.9,.36,1) forwards 0.4s;
+    }
+
+    .heart-icon {
+      font-size: 3.2rem;
+      display: block;
+      margin-bottom: 20px;
+      animation: heartbeat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14%       { transform: scale(1.18); }
+      28%       { transform: scale(1); }
+      42%       { transform: scale(1.10); }
+      56%       { transform: scale(1); }
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    h1 .highlight {
+      background: linear-gradient(120deg, #1a3270 0%, #3a8bbf 55%, #5a9e6a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .desc {
+      font-size: clamp(1rem, 3vw, 1.18rem);
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 32px;
+      max-width: 440px;
+      margin-inline: auto;
+    }
+
+    .divider {
+      width: 56px;
+      height: 3px;
+      background: linear-gradient(90deg, #1a3270, #5a9e6a);
+      border-radius: 99px;
+      margin: 0 auto 32px;
+    }
+
+    /* ── بطاقة "مجانًا تمامًا" ── */
+    .free-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(90,158,106,0.12), rgba(45,110,64,0.08));
+      border: 1.5px solid rgba(90,158,106,0.35);
+      color: #2d6e40;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 50px;
+      margin-bottom: 32px;
+      letter-spacing: 0.02em;
+    }
+
+    .free-highlight .free-icon { font-size: 1.1rem; }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #1a3270 0%, #3a8bbf 100%);
+      color: var(--white);
+      font-size: 1.18rem;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 18px 48px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 32px rgba(15,34,85,0.50);
+      transition:
+        transform 0.22s cubic-bezier(.34,1.56,.64,1),
+        box-shadow 0.22s ease,
+        background 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 60%);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 18px 48px rgba(15,34,85,0.55);
+      background: linear-gradient(135deg, #0f2255 0%, #2a7ab0 100%);
+    }
+
+    .cta-btn:active { transform: translateY(-1px) scale(1.01); }
+
+    .cta-btn .btn-icon {
+      font-size: 1.1rem;
+      transition: transform 0.22s ease;
+    }
+
+    .cta-btn:hover .btn-icon { transform: translateX(-4px); }
+
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* ── إشعار قانوني ── */
+    .disclaimer {
+      margin-top: 32px;
+      padding: 16px 20px;
+      background: rgba(26,50,112,0.05);
+      border-radius: 14px;
+      border-right: 3px solid rgba(26,50,112,0.20);
+      text-align: right;
+    }
+
+    .disclaimer p {
+      font-size: 0.78rem;
+      line-height: 1.75;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    .disclaimer strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 28px 24px 36px;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      opacity: 0.8;
+      letter-spacing: 0.03em;
+    }
+
+    footer p a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    footer p a:hover { opacity: 0.7; }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 18px 20px; }
+
+      .card {
+        padding: 48px 28px;
+        border-radius: 22px;
+      }
+
+      .trust-badges { gap: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header>
+    <div class="logo">هديل سامي <span>| دعم نفسي</span></div>
+    <span class="free-badge">✦ مجانًا تمامًا</span>
+  </header>
+
+  <main>
+    <div class="card">
+
+      <span class="heart-icon" aria-hidden="true">🤍</span>
+
+      <h1><span class="highlight">لست وحدك</span></h1>
+
+      <div class="divider"></div>
+
+      <p class="desc">
+        مساحة آمنة لطلاب الجامعات للتحدث والاستماع
+        <br>بسرية تامة وأمان حقيقي
+      </p>
+
+      <!-- شارة المجانية -->
+      <div class="free-highlight">
+        <span class="free-icon">🎁</span>
+        الجلسة مجانية بالكامل — بدون أي رسوم
+      </div>
+
+      <a
+        href="https://calendly.com/hadeelsam97/30min"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-btn"
+        aria-label="احجز جلسة دعم نفسي الآن"
+      >
+        <span>احجز جلستك المجانية</span>
+        <span class="btn-icon" aria-hidden="true">←</span>
+      </a>
+
+      <div class="trust-badges" aria-label="ضمانات الخدمة">
+        <span class="badge">
+          <span class="badge-dot"></span>
+          سري وآمن تمامًا
+        </span>
+        <span class="badge">
+          <span class="badge-dot"></span>
+          مخصص للطلاب
+        </span>
+        <span class="badge">
+          <span class="badge-dot"></span>
+          مجاني 100%
+        </span>
+      </div>
+
+      <!-- الإشعار القانوني -->
+      <div class="disclaimer" role="note" aria-label="إشعار مهم">
+        <p>
+          <strong>ملاحظة مهمة:</strong> هذه المبادرة تقدّم <strong>دعمًا نفسيًا اجتماعيًا</strong> من أقران مدرّبين، وليست بديلًا عن العلاج النفسي أو الرعاية الطبية المتخصصة.
+          إذا كنت تمرّ بأزمة نفسية حادة أو تحتاج إلى تشخيص أو علاج، يُرجى التواصل مع طبيب أو مختص مرخّص.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>إحدى مبادرات <a href="#" aria-label="هديل سامي">هديل سامي</a></p>
+  </footer>
+
+  <script>
+    document.querySelector('.cta-btn').addEventListener('click', function () {
+      this.style.transform = 'scale(0.97)';
+      setTimeout(() => { this.style.transform = ''; }, 150);
+    });
+  </script>
+
+</body>
+</html>
